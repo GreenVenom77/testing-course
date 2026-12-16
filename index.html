@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الكود المصري لأعمال الري والصرف | المنصة الهندسية التفاعلية</title>
+    <!-- استيراد خط تجوال العربي الأنيق والمناسب للقراءة الهندسية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. المتغيرات والألوان الهندسية (CSS Variables)
+           ========================================= */
+        :root {
+            --primary-dark: #0b4f6c;      /* الأزرق الداكن الهندسي */
+            --primary-light: #146c94;     /* درجة متوسطة للتفاعل */
+            --accent-aqua: #01baef;       /* الأزرق المائي المميز */
+            --accent-aqua-soft: #e0f7fe;  /* خلفية مائية ناعمة */
+            --bg-main: #f4f7f9;           /* الرمادي الفاتح المريح للعين */
+            --bg-card: #ffffff;           /* خلفية البطاقات */
+            --text-main: #1e293b;         /* لون النصوص الأساسي */
+            --text-muted: #64748b;        /* لون النصوص الفرعية */
+            --border-color: #cbd5e1;      /* لون الحدود الفاصلة */
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow-sm: 0 2px 6px rgba(11, 79, 108, 0.06);
+            --shadow-md: 0 6px 16px rgba(11, 79, 108, 0.1);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition: all 0.25s ease;
+        }
+
+        /* =========================================
+           2. التهيئة العامة (Reset & Base Styles)
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+        }
+
+        /* =========================================
+           3. شريط الترويسة العلوي (Header)
+           ========================================= */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #07364b 100%);
+            color: #ffffff;
+            padding: 1rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--accent-aqua);
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            background: var(--accent-aqua);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-dark);
+            box-shadow: 0 4px 10px rgba(1, 186, 239, 0.35);
+            flex-shrink: 0;
+        }
+
+        .brand-title h1 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .brand-title p {
+            font-size: 0.85rem;
+            color: #bae6fd;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex: 1;
+            max-width: 550px;
+            justify-content: flex-end;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 380px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.65rem 2.6rem 0.65rem 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .search-box input::placeholder {
+            color: #cbd5e1;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            background: #ffffff;
+            color: var(--text-main);
+            border-color: var(--accent-aqua);
+            box-shadow: 0 0 0 3px rgba(1, 186, 239, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #cbd5e1;
+            pointer-events: none;
+        }
+
+        .search-box input:focus + .search-icon {
+            color: var(--primary-dark);
+        }
+
+        /* =========================================
+           4. الهيكل الرئيسي (Layout: Sidebar + Main)
+           ========================================= */
+        .app-container {
+            display: flex;
+            min-height: calc(100vh - 82px);
+        }
+
+        /* القائمة الجانبية */
+        .sidebar {
+            width: 310px;
+            background: var(--bg-card);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 1.25rem 1.25rem 0.75rem;
+            border-bottom: 1px solid #eef2f6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1rem;
+            color: var(--primary-dark);
+            font-weight: 800;
+        }
+
+        .chapters-list {
+            list-style: none;
+            padding: 0.75rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .chapter-item {
+            margin-bottom: 0.45rem;
+        }
+
+        .chapter-btn {
+            width: 100%;
+            text-align: right;
+            background: transparent;
+            border: 1px solid transparent;
+            padding: 0.8rem 0.9rem;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            transition: var(--transition);
+            color: var(--text-main);
+        }
+
+        .chapter-btn:hover {
+            background: var(--bg-main);
+            border-color: #e2e8f0;
+        }
+
+        .chapter-btn.active {
+            background: var(--accent-aqua-soft);
+            border-color: var(--accent-aqua);
+            color: var(--primary-dark);
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chapter-badge {
+            background: var(--primary-dark);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            margin-top: 2px;
+        }
+
+        .chapter-btn.active .chapter-badge {
+            background: var(--accent-aqua);
+            color: var(--primary-dark);
+        }
+
+        .chapter-name {
+            font-size: 0.92rem;
+            line-height: 1.45;
+            flex: 1;
+        }
+
+        .chapter-count {
+            font-size: 0.75rem;
+            background: #e2e8f0;
+            color: var(--text-muted);
+            padding: 0.1rem 0.45rem;
+            border-radius: 12px;
+            margin-top: 3px;
+        }
+
+        .sidebar-footer {
+            padding: 1rem;
+            border-top: 1px solid #eef2f6;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        /* =========================================
+           5. منطقة المحتوى الرئيسية (Main Content)
+           ========================================= */
+        .main-content {
+            flex: 1;
+            padding: 1.5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* بطاقة معلومة اليوم الهندسية */
+        .daily-tip-banner {
+            background: linear-gradient(120deg, #ffffff 0%, var(--accent-aqua-soft) 100%);
+            border: 1px solid #bae6fd;
+            border-right: 5px solid var(--accent-aqua);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+        }
+
+        .tip-content-wrap {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .tip-icon {
+            background: var(--primary-dark);
+            color: var(--accent-aqua);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .tip-label {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .tip-text {
+            font-size: 0.96rem;
+            color: #0f172a;
+            font-weight: 500;
+        }
+
+        /* ترويسة الباب الحالي */
+        .chapter-header-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .chapter-title-area {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .chapter-tag {
+            display: inline-block;
+            background: var(--accent-aqua-soft);
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            margin-bottom: 0.5rem;
+            border: 1px solid #bae6fd;
+        }
+
+        .chapter-title-area h2 {
+            font-size: 1.55rem;
+            color: var(--primary-dark);
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+        }
+
+        .chapter-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .chapter-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        /* شريط تصفية نوع المحتوى */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .pill-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pill-btn:hover {
+            border-color: var(--primary-dark);
+            color: var(--primary-dark);
+        }
+
+        .pill-btn.active {
+            background: var(--primary-dark);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+        }
+
+        /* =========================================
+           6. بطاقات المواد والبنود الهندسية (Cards)
+           ========================================= */
+        .articles-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .code-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .code-card:hover {
+            border-color: #cbd5e1;
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-header {
+            padding: 1.1rem 1.35rem;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .card-header:hover {
+            background: #f8fafc;
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .article-code-num {
+            background: var(--primary-dark);
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+        }
+
+        .article-type-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .type-rule { background: #e0f2fe; color: #0369a1; }
+        .type-equation { background: #fef3c7; color: #b45309; }
+        .type-table { background: #dcfce7; color: #15803d; }
+        .type-practice { background: #f3e8ff; color: #7e22ce; }
+
+        .card-title-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .card-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            background: var(--bg-main);
+            color: var(--primary-dark);
+            border-color: var(--border-color);
+        }
+
+        .icon-btn.delete:hover {
+            background: #fee2e2;
+            color: var(--danger);
+            border-color: #fecaca;
+        }
+
+        .chevron-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .code-card.collapsed .chevron-icon {
+            transform: rotate(-90deg);
+        }
+
+        .card-body {
+            padding: 1.25rem 1.35rem;
+            border-top: 1px solid #f1f5f9;
+            background: #ffffff;
+            color: #334155;
+            font-size: 0.98rem;
+        }
+
+        .code-card.collapsed .card-body {
+            display: none;
+        }
+
+        /* تنسيق المعادلات الهندسية داخل البطاقات */
+        .formula-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-right: 4px solid var(--primary-dark);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin: 0.85rem 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            direction: ltr;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        .formula-legend {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            background: #f1f5f9;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        /* تنسيق الجداول الهندسية */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 0.85rem 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .eng-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 0.92rem;
+        }
+
+        .eng-table th {
+            background: var(--primary-dark);
+            color: #ffffff;
+            padding: 0.75rem 1rem;
+            font-weight: 700;
+        }
+
+        .eng-table td {
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .eng-table tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        .eng-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .notes-box {
+            margin-top: 0.85rem;
+            padding: 0.75rem 1rem;
+            background: #fffbeb;
+            border-right: 4px solid var(--warning);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #92400e;
+        }
+
+        /* =========================================
+           7. الأزرار القياسية (Buttons)
+           ========================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.6rem 1.1rem;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary-dark);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            box-shadow: 0 4px 10px rgba(11, 79, 108, 0.25);
+        }
+
+        .btn-aqua {
+            background: var(--accent-aqua);
+            color: var(--primary-dark);
+        }
+
+        .btn-aqua:hover {
+            background: #00a6d6;
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            border-color: var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-main);
+            border-color: var(--primary-dark);
+            color: var(--primary-dark);
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        /* =========================================
+           8. النوافذ المنبثقة (Modals)
+           ========================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 640px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.25s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            background: var(--primary-dark);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #ffffff;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 0.4rem;
+            color: var(--primary-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-aqua);
+            box-shadow: 0 0 0 3px rgba(1, 186, 239, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        /* إشعارات منبثقة (Toast Notification) */
+        .toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background: var(--primary-dark);
+            color: #ffffff;
+            padding: 0.85rem 1.25rem;
+            border-radius: 10px;
+            border-right: 4px solid var(--accent-aqua);
+            box-shadow: var(--shadow-md);
+            font-size: 0.92rem;
+            font-weight: 600;
+            animation: slideUp 0.25s ease;
+        }
+
+        /* حالة عدم وجود نتائج */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px dashed var(--border-color);
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           9. التجاوب مع الشاشات الصغيرة (Responsive)
+           ========================================= */
+        @media (max-width: 900px) {
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 76px;
+                right: -320px;
+                bottom: 0;
+                z-index: 95;
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
+            }
+
+            .sidebar.open {
+                right: 0;
+            }
+
+            .main-content {
+                padding: 1.25rem 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================================
+           10. تنسيقات الطباعة (Print Styles)
+           ========================================= */
+        @media print {
+            .app-header, .sidebar, .daily-tip-banner, .chapter-toolbar, .filter-bar, .card-controls {
+                display: none !important;
+            }
+
+            body {
+                background: #ffffff;
+            }
+
+            .main-content {
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .code-card {
+                break-inside: avoid;
+                border: 1px solid #94a3b8;
+                box-shadow: none;
+                margin-bottom: 1rem;
+            }
+
+            .code-card.collapsed .card-body {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         الترويسة العلوية وشريط البحث الشامل
+         ========================================= -->
+    <header class="app-header">
+        <div class="brand-section">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح قائمة الأبواب">☰</button>
+            <div class="brand-logo" title="الكود المصري لأعمال الري والصرف">
+                <!-- أيقونة هندسية تمثل المياه والقنوات -->
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                    <path d="M8 14c1.5 1 3.5 1 5 0s3.5-1 5 0"></path>
+                </svg>
+            </div>
+            <div class="brand-title">
+                <h1>الكود المصري لأعمال الري والصرف</h1>
+                <p>المرجع الهندسي التفاعلي لتصميم وتنفيذ شبكات الري والصرف</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <div class="search-box">
+                <input type="text" id="globalSearchInput" placeholder="ابحث برقم المادة، المعادلة، السرعة، التبطين...">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================
+         الحاوية الرئيسية (القائمة الجانبية + المحتوى)
+         ========================================= -->
+    <div class="app-container">
+        
+        <!-- القائمة الجانبية للأبواب -->
+        <aside class="sidebar" id="sidebar">
+            <div>
+                <div class="sidebar-header">
+                    <h2>أبواب الكود المصري</h2>
+                    <button class="btn btn-aqua btn-sm" id="openAddChapterModalBtn" title="إضافة باب جديد">+ باب</button>
+                </div>
+                <ul class="chapters-list" id="chaptersList">
+                    <!-- يتم توليد الأبواب ديناميكياً عبر JavaScript -->
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-sm" id="exportBackupBtn" style="width: 100%;">
+                    💾 تصدير نسخة احتياطية (JSON)
+                </button>
+                <button class="btn btn-outline btn-sm" id="resetDefaultBtn" style="width: 100%; color: var(--danger); border-color: #fecaca;">
+                    ↺ استعادة البيانات الافتراضية
+                </button>
+            </div>
+        </aside>
+
+        <!-- منطقة عرض محتوى الباب المختار -->
+        <main class="main-content">
+            
+            <!-- ميزة معلومة اليوم من كود الري -->
+            <section class="daily-tip-banner" aria-label="معلومة اليوم من كود الري">
+                <div class="tip-content-wrap">
+                    <div class="tip-icon">💡</div>
+                    <div>
+                        <div class="tip-label">
+                            <span>معلومة اليوم من كود الري</span>
+                            <span id="tipChapterTag" style="background: #0b4f6c; color: #fff; padding: 1px 8px; border-radius: 10px; font-size: 0.72rem;">الباب الثاني</span>
+                        </div>
+                        <p class="tip-text" id="dailyTipText">جاري تحميل القاعدة الهندسية...</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-sm" id="nextTipBtn">
+                    🔄 معلومة أخرى
+                </button>
+            </section>
+
+            <!-- ترويسة الباب الحالي وأزرار التحكم -->
+            <section class="chapter-header-card" id="chapterHeaderCard">
+                <div class="chapter-title-area">
+                    <span class="chapter-tag" id="currentChapterBadge">الباب الأول</span>
+                    <h2 id="currentChapterTitle">الأسس العامة والتخطيط المائي والمقننات المائية</h2>
+                    <p class="chapter-desc" id="currentChapterDesc">يختص بتحديد الاحتياجات المائية للمحاصيل، الكفاءات الحقلية، ومعاملات الأمان في التخطيط المائي.</p>
+                </div>
+                <div class="chapter-toolbar">
+                    <button class="btn btn-primary" id="openAddArticleModalBtn">
+                        ➕ إضافة بند / مادة
+                    </button>
+                    <button class="btn btn-outline" id="toggleAllCardsBtn" title="طي أو توسيع جميع البطاقات">
+                        ↕️ طي / توسيع الكل
+                    </button>
+                    <button class="btn btn-outline" onclick="window.print()" title="طباعة أو حفظ الباب كملف PDF">
+                        🖨️ طباعة الباب
+                    </button>
+                </div>
+            </section>
+
+            <!-- شريط تصفية نوع المحتوى -->
+            <div class="filter-bar">
+                <div class="filter-pills" id="filterPills">
+                    <button class="pill-btn active" data-filter="all">الكل</button>
+                    <button class="pill-btn" data-filter="rule">📘 قواعد واشتراطات</button>
+                    <button class="pill-btn" data-filter="equation">📐 معادلات تصميمية</button>
+                    <button class="pill-btn" data-filter="table">📊 جداول قيم استرشادية</button>
+                    <button class="pill-btn" data-filter="practice">🏗️ تطبيقات عملية</button>
+                </div>
+                <div style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;" id="articlesCounter">
+                    عدد البنود المعروضة: 0
+                </div>
+            </div>
+
+            <!-- قائمة البطاقات الهندسية -->
+            <section class="articles-grid" id="articlesGrid">
+                <!-- يتم حقن البطاقات هنا ديناميكياً -->
+            </section>
+
+        </main>
+    </div>
+
+    <!-- =========================================
+         نافذة إضافة / تعديل مادة أو بند في الكود
+         ========================================= -->
+    <div class="modal-backdrop" id="articleModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="articleModalTitle">إضافة بند جديد إلى الباب</h3>
+                <button class="modal-close" id="closeArticleModalBtn">&times;</button>
+            </div>
+            <form id="articleForm">
+                <div class="modal-body">
+                    <input type="hidden" id="editArticleId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="articleCodeNum">رقم المادة / البند *</label>
+                            <input type="text" id="articleCodeNum" class="form-control" placeholder="مثال: مادة 2-4" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="articleType">تصنيف البند *</label>
+                            <select id="articleType" class="form-control">
+                                <option value="rule">قاعدة واشتراط هندسي</option>
+                                <option value="equation">معادلة تصميمية</option>
+                                <option value="table">جدول قيم استرشادية</option>
+                                <option value="practice">تطبيق عملي / ملاحظات تنفيذية</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="articleTitle">عنوان البند أو المادة *</label>
+                        <input type="text" id="articleTitle" class="form-control" placeholder="مثال: الحدود المسموح بها للسرعة في الترع الترابية" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="articleContent">النص الهندسي التفصيلي *</label>
+                        <textarea id="articleContent" class="form-control" rows="4" placeholder="اكتب نص المادة أو شرح القاعدة الهندسية بوضوح..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="articleFormula">معادلة رياضية (اختياري)</label>
+                        <input type="text" id="articleFormula" class="form-control" style="direction: ltr; text-align: left;" placeholder="مثال: V = (1/n) * R^(2/3) * S^(1/2)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="articleFormulaLegend">شرح رموز المعادلة (اختياري)</label>
+                        <input type="text" id="articleFormulaLegend" class="form-control" placeholder="مثال: حيث V السرعة (م/ث)، n معامل ماننج، R نصف القطر الهيدروليكي (م)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="articleTableData">بيانات جدول مبسط (اختياري - افصل الأعمدة بـ | وكل صف في سطر جديد)</label>
+                        <textarea id="articleTableData" class="form-control" rows="3" placeholder="نوع التربة | الميل الجانبي (أفقي : رأسي) | أقصى سرعة (م/ث)&#10;طينية متماسكة | 1 : 1 | 0.85&#10;طميية رملية | 1.5 : 1 | 0.65"></textarea>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="articleNotes">ملاحظة هندسية / تنبيه من الكود (اختياري)</label>
+                        <input type="text" id="articleNotes" class="form-control" placeholder="مثال: يُراعى زيادة معامل الأمان بنسبة 10% في المناطق الصحراوية.">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelArticleModalBtn">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">💾 حفظ البند في الكود</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================
+         نافذة إضافة باب جديد للكود
+         ========================================= -->
+    <div class="modal-backdrop" id="chapterModal">
+        <div class="modal-box" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3>إضافة باب جديد إلى الكود</h3>
+                <button class="modal-close" id="closeChapterModalBtn">&times;</button>
+            </div>
+            <form id="chapterForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="newChapterBadge">رقم / رمز الباب *</label>
+                        <input type="text" id="newChapterBadge" class="form-control" placeholder="مثال: الباب الثامن" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newChapterTitle">عنوان الباب *</label>
+                        <input type="text" id="newChapterTitle" class="form-control" placeholder="مثال: استخدام المياه غير التقليدية وإعادة الاستخدام" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="newChapterDesc">وصف مختصر لمجال الباب *</label>
+                        <textarea id="newChapterDesc" class="form-control" rows="3" placeholder="وضح نطاق تطبيق هذا الباب..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelChapterModalBtn">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">➕ إنشاء الباب</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- حاوية الإشعارات -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- =========================================
+         البرمجة التفاعلية وقاعدة البيانات الهندسية (JavaScript)
+         ========================================= -->
+    <script>
+        // 1. البيانات الافتراضية الواقعية للكود المصري لأعمال الري والصرف
+        const DEFAULT_CODE_DATA = [
+            {
+                id: 'ch-1',
+                badge: 'الباب الأول',
+                title: 'الأسس العامة والتخطيط المائي والمقننات المائية',
+                description: 'يحدد هذا الباب المعايير الأساسية لحساب الاحتياجات المائية للمحاصيل، وكفاءات النقل والتوزيع والري الحقلي، وتحديد التصرفات التصميمية للترع.',
+                articles: [
+                    {
+                        id: 'art-101',
+                        codeNum: 'مادة 1-1',
+                        type: 'equation',
+                        title: 'حساب المقنن المائي الحقلي والتصرف التصميمي للترع',
+                        content: 'يُحسب التصرف التصميمي لأي مجرى مائي بناءً على أقصى احتياج مائي شهري للتركيب المحصولي السائد، مضافاً إليه فواقد النقل والتبخر والتسرب، مع تطبيق معامل مرونة للتشغيل.',
+                        formula: 'Q = (A × W.R × 1000) / (86400 × Ea × Ec)',
+                        formulaLegend: 'حيث Q التصرف التصميمي (م³/ث)، A الزمام المخدوم (فدان)، W.R المقنن المائي الحقلي (م³/فدان/يوم)، Ea كفاءة الري الحقلي، Ec كفاءة النقل والتوزيع.',
+                        tableData: '',
+                        notes: 'تتراوح كفاءة النقل والتوزيع (Ec) في الشبكات الترابية بين 75% و 85%، وترتفع إلى أكثر من 92% في الترع المبطنة.'
+                    },
+                    {
+                        id: 'art-102',
+                        codeNum: 'مادة 1-2',
+                        type: 'table',
+                        title: 'القيم الاسترشادية للمقننات المائية وكفاءات الري',
+                        content: 'يوضح الجدول التالي القيم التصميمية الاسترشادية للمقننات المائية الحقلية في الأراضي القديمة والجديدة وفقاً لطبيعة التربة ونظام الري:',
+                        formula: '',
+                        formulaLegend: '',
+                        tableData: 'نوع المنطقة / النظام | المقنن المائي (م³/فدان/يوم) | كفاءة الري الكلية (%)\nأراضي الوادي والدلتا (ري سطحي مطور) | 28 - 35 | 60% - 68%\nالأراضي الرملية الجديدة (ري بالرش) | 22 - 28 | 75% - 82%\nالأراضي الصحراوية (ري بالتنقيط) | 18 - 24 | 85% - 90%',
+                        notes: 'في حالة زراعة الأرز في شمال الدلتا، يُضاف مقنن غسيل وتغريق وفقاً لخطة وزارة الموارد المائية والري.'
+                    },
+                    {
+                        id: 'art-103',
+                        codeNum: 'مادة 1-3',
+                        type: 'rule',
+                        title: 'درجات الترع وتصنيفها الوظيفي في الشبكة',
+                        content: 'تُصنف المجاري المائية المكشوفة في شبكة الري المصرية إلى: الرياحات والترع الرئيسية (ناقلات رئيسية لا يُسمح بالري المباشر منها)، الترع الفرعية (تعمل بنظام المناوبات)، والترع التوزيعية والمساقي المطورة (تعمل بنظام التدفق المستمر أو حسب الطلب).',
+                        formula: '',
+                        formulaLegend: '',
+                        tableData: '',
+                        notes: 'يُحظر تركيب فتحات ري مباشرة على الترع الرئيسية والفرعية إلا بموافقة هندسية وفي أضيق الحدود.'
+                    }
+                ]
+            },
+            {
+                id: 'ch-2',
+                badge: 'الباب الثاني',
+                title: 'التصميم الهيدروليكي للمجاري المائية المكشوفة (الترع)',
+                description: 'يتناول أسس تصميم القطاعات العرضية والطولية للترع، معادلات الجريان المنتظم، السرعات المسموح بها لتجنب النحر والإطماء، والميول الجانبية.',
+                articles: [
+                    {
+                        id: 'art-201',
+                        codeNum: 'مادة 2-1',
+                        type: 'equation',
+                        title: 'معادلة ماننج (Manning Equation) للتصميم الهيدروليكي',
+                        content: 'تُعتمد معادلة ماننج كمعادلة أساسية لحساب السرعة المتوسطة والتصرف في المجاري المائية المكشوفة ذات الجريان المنتظم.',
+                        formula: 'V = (1 / n) × R^(2/3) × S^(1/2)   |   Q = A × V',
+                        formulaLegend: 'V: السرعة المتوسطة (م/ث)، n: معامل خشونة ماننج، R: نصف القطر الهيدروليكي (A/P) بالمتر، S: الانحدار الطولي لسطح الماء، A: مساحة القطاع المائي (م²).',
+                        tableData: '',
+                        notes: 'قيمة معامل ماننج (n) للترع الترابية بحالة جيدة تتراوح بين 0.022 و 0.025، وللترع المبطنة بالخرسانة بين 0.014 و 0.016.'
+                    },
+                    {
+                        id: 'art-202',
+                        codeNum: 'مادة 2-2',
+                        type: 'table',
+                        title: 'الميول الجانبية والسرعات القصوى المسموح بها حسب نوع التربة',
+                        content: 'لضمان ثبات ميول الجسور ومنع انهيارها أو نحرها بفعل تيار المياه، يجب الالتزام بالميول الجانبية والسرعات القصوى التالية:',
+                        formula: '',
+                        formulaLegend: '',
+                        tableData: 'نوع التربة | الميل الجانبي (أفقي : رأسي) | أقصى سرعة مسموحة (م/ث) | أقل سرعة لمنع الإطماء (م/ث)\nتربة طينية ثقيلة متماسكة | 1 : 1 | 0.90 | 0.30\nتربة طميية طينية (أغلب الدلتا) | 1.5 : 1 | 0.75 | 0.30\nتربة طميية رملية | 2 : 1 | 0.60 | 0.35\nتربة رملية مفككة | 2.5 : 1 إلى 3 : 1 | 0.45 | 0.35',
+                        notes: 'يجب ألا تقل السرعة التصميمية عن 0.30 م/ث لمنع ترسيب الطمي ونمو الحشائش المائية داخل القطاع.'
+                    },
+                    {
+                        id: 'art-203',
+                        codeNum: 'مادة 2-3',
+                        type: 'rule',
+                        title: 'الخلوص الرأسي (Freeboard) وعرض الجسور',
+                        content: 'يُحدد الخلوص الرأسي بين أقصى منسوب مياه تصميمي ومنسوب قمة الجسر بحيث لا يقل عن 0.50 متر للترع التوزيعية، و 0.75 متر للترع الفرعية، و 1.00 متر للترع الرئيسية والرياحات. كما لا يقل عرض الجسر عن 3.0 متر للترع الصغيرة و 6.0 إلى 8.0 متر للترع الرئيسية لمرور معدات الصيانة.',
+                        formula: '',
+                        formulaLegend: '',
+                        tableData: '',
+                        notes: 'يُضاف خلوص إضافي في المنحنيات الحادة وعند مداخل المنشآت المائية.'
+                    }
+                ]
+            },
+            {
+                id: 'ch-3',
+                badge: 'الباب الثالث',
+                title: 'أعمال تبطين الترع والتحكم في التسرب',
+                description: 'يوضح أنواع التبطين المختلفة (الخرسانة العادية، الدبش بالمونة، الأغشية الأرضية)، وسمك طبقات التبطين، وفواصل التمدد، وتصريف المياه الجوفية خلف التبطين.',
+                articles: [
+                    {
+                        id: 'art-301',
+                        codeNum: 'مادة 3-1',
+                        type: 'rule',
+                        title: 'اشتراطات التبطين بالخرسانة العادية والدبش',
+                        content: 'في حالة التبطين بالخرسانة العادية المصبوبة في الموقع، يجب ألا يقل سمك البلاطة الخرسانية عن 10 سم للترع الفرعية والتوزيعية، و 12-15 سم للترع الرئيسية، مع استخدام أسمنت مقاوم للكبريتات (SRC) عند ارتفاع نسبة الأملاح في التربة أو المياه الجوفية.',
+                        formula: '',
+                        formulaLegend: '',
+                        tableData: '',
+                        notes: 'يجب تنفيذ فواصل انكماش كل 3 إلى 4 أمتار وملؤها بمواد مرنة مانعة للتسرب (Bituminous Mastic).'
+                    },
+                    {
+                        id: 'art-302',
+                        codeNum: 'مادة 3-2',
+                        type: 'practice',
+                        title: 'حماية التبطين من ضغط الرفع الهيدروستاتيكي (Uplift Pressure)',
+                        content: 'عند تفريغ الترعة المبطنة للصيانة في مناطق ذات منسوب مياه جوفية مرتفع، تتعرض بلاطات التبطين لضغط رفع من أسفل لأعلى. يلزم الكود بتركيب صمامات تخفيف الضغط (Pressure Relief Valves) أو تنفيذ طبقة فلتر زلطي متدرج خلف التبطين لتصريف المياه بأمان.',
+                        formula: '',
+                        formulaLegend: '',
+                        tableData: '',
+                        notes: 'يُحظر التفريغ المفاجئ والسريع للترع المبطنة في الأراضي الطينية المشبعة بالمياه الجوفية.'
+                    }
+                ]
+            },
+            {
+                id: 'ch-4',
+                badge: 'الباب الرابع',
+                title: 'المنشآت المائية والهيدروليكية (القناطر، الهدارات، السحارات، البرابخ)',
+                description: 'المعايير التصميمية والإنشائية لمنشآت التحكم والتوزيع والتقاطع، وحساب الفواقد الهيدروليكية وطول الفرش الواقي ضد النحر.',
+                articles: [
+                    {
+                        id: 'art-401',
+                        codeNum: 'مادة 4-1',
+                        type: 'equation',
+                        title: 'التصميم الهيدروليكي للهدارات ذات العتبة العريضة (Broad-Crested Weirs)',
+                        content: 'تُستخدم الهدارات لقياس التصرفات والتحكم في مناسيب المياه أمام المآخذ. يُحسب التصرف المار فوق الهدار ذي العتبة العريضة في حالة السريان الحر بالمعادلة التالية:',
+                        formula: 'Q = 1.705 × Cd × B × H^(3/2)',
+                        formulaLegend: 'Q: التصرف (م³/ث)، Cd: معامل التصرف (يتراوح بين 0.85 و 0.95 حسب استدارة الحافة الأمامية)، B: عرض الهدار (م)، H: ضاغط المياه فوق عتبة الهدار (م).',
+                        tableData: '',
+                        notes: 'يُعتبر السريان حراً إذا كان منسوب المياه خلف الهدار أقل من منسوب العتبة أو لا يتجاوز 0.67 من قيمة الضاغط H.'
+                    },
+                    {
+                        id: 'art-402',
+                        codeNum: 'مادة 4-2',
+                        type: 'table',
+                        title: 'حدود السرعة التصميمية داخل السحارات والبرابخ (Culverts & Syphons)',
+                        content: 'تُصمم فتحات البرابخ والسحارات بحيث تحقق التوازن بين تقليل الفواقد الهيدروليكية ومنع ترسيب الطمي داخل المواسير أو الفتحات الصندوقية:',
+                        formula: '',
+                        formulaLegend: '',
+                        tableData: 'نوع المنشأ | أقل سرعة تصميمية (م/ث) | أقصى سرعة تصميمية (م/ث) | الحد الأدنى للغطاء الترابي\nالبرابخ (أسفل الطرق) | 0.75 | 1.50 | 0.80 متر فوق الراسم العلوي\nالسحارات (أسفل المجاري المائية) | 1.00 | 2.00 | 1.00 متر أسفل قاع المجرى العلوي',
+                        notes: 'يجب ألا يقل القطر الداخلي للبرابخ الخرسانية أسفل الطرق الزراعية عن 0.80 متر لتسهيل أعمال التطهير والصيانة.'
+                    },
+                    {
+                        id: 'art-403',
+                        codeNum: 'مادة 4-3',
+                        type: 'rule',
+                        title: 'تأمين الفرش أسفل القناطر والهدارات ضد التسرب والنحر (Percolation & Scour)',
+                        content: 'يُصمم طول وسمك الفرش أسفل منشآت الحجز وفقاً لنظرية بلاي (Bligh) أو لين (Lane) للزحف المائي الموزون، بحيث لا يتجاوز الميل الهيدروليكي للتسرب القيمة الآمنة لنوع التربة لمنع ظاهرة الفوران (Piping)، مع تزويد نهاية الفرش بستائر قاطعة (Cut-off Walls) وتكسيات بالدبش.',
+                        formula: '',
+                        formulaLegend: '',
+                        tableData: '',
+                        notes: 'معامل لين الآمن (Weighted Creep Ratio) للرمل الناعم هو 7.0 وللطين المتماسك هو 3.0.'
+                    }
+                ]
+            },
+            {
+                id: 'ch-5',
+                badge: 'الباب الخامس',
+                title: 'نظم الري الحديث (الري بالرش، التنقيط، المحوري)',
+                description: 'اشتراطات تصميم شبكات الري المضغوط، اختيار المضخات، الفلاتر، خطوط المواسير، والحدود المسموح بها لفواقد الاحتكاك.',
+                articles: [
+                    {
+                        id: 'art-501',
+                        codeNum: 'مادة 5-1',
+                        type: 'equation',
+                        title: 'حساب فواقد الاحتكاك في المواسير (معادلة هازن - ويليامز)',
+                        content: 'تُستخدم معادلة هازن - ويليامز لحساب الفواقد الهيدروليكية بالاحتكاك في خطوط المواسير البلاستيكية (PVC / PE) لشبكات الري الحديث:',
+                        formula: 'hf = 10.67 × L × Q^(1.852) / (C^(1.852) × D^(4.87))',
+                        formulaLegend: 'hf: فاقد الاحتكاك (م)، L: طول الماسورة (م)، Q: التصرف (م³/ث)، C: معامل نعومة الماسورة (150 لمواسير PVC و PE)، D: القطر الداخلي للماسورة (م).',
+                        tableData: '',
+                        notes: 'يجب ألا تزيد السرعة داخل خطوط المواسير الرئيسية والفرعية عن 1.50 م/ث لتجنب ظاهرة الطرق المائي (Water Hammer).'
+                    },
+                    {
+                        id: 'art-502',
+                        codeNum: 'مادة 5-2',
+                        type: 'rule',
+                        title: 'انتظامية التوزيع (Emission Uniformity) في الري بالتنقيط',
+                        content: 'يجب ألا يقل معامل انتظامية التوزيع (EU) في شبكات الري بالتنقيط عن 85% في الأراضي المستوية و 80% في الأراضي المتموجة، وألا يتجاوز التفاوت في الضغط على طول الخط الفرعي الواحد نسبة 20% من ضغط التشغيل الاسمي للنقاط.',
+                        formula: '',
+                        formulaLegend: '',
+                        tableData: '',
+                        notes: 'يلزم تركيب وحدة ترشيح (فلتر رملي + فلتر شبكي أو قرصي) عند رأس الشبكة لمنع انسداد النقاطات.'
+                    }
+                ]
+            },
+            {
+                id: 'ch-6',
+                badge: 'الباب السادس',
+                title: 'شبكات الصرف الزراعي (المكشوف والمغطى)',
+                description: 'أسس تصميم المصارف الحقلية المغطاة والمصارف المكشوفة العمومية، تحديد عمق ومسافات المصارف، والتحكم في منسوب الماء الأرضي.',
+                articles: [
+                    {
+                        id: 'art-601',
+                        codeNum: 'مادة 6-1',
+                        type: 'equation',
+                        title: 'حساب المسافة بين المصارف المغطاة (معادلة هوجهاوت - Hooghoudt)',
+                        content: 'تُحدد المسافة التصميمية (L) بين خطوط المصارف الحقلية المغطاة (المجمعات والفرعيات) للحفاظ على عمق المنطقة الجذرية خالية من التشبع المائي:',
+                        formula: 'L² = (8 × K2 × d × h + 4 × K1 × h²) / q',
+                        formulaLegend: 'L: المسافة بين المصارف (م)، K1 و K2: معامل التوصيل الهيدروليكي للتربة فوق وتحت منسوب المصرف (م/يوم)، h: ارتفاع منسوب الماء الأرضي في منتصف المسافة فوق المصرف (م)، q: معامل الصرف التصميمي (م/يوم).',
+                        tableData: '',
+                        notes: 'يتراوح عمق وضع مواسير المصارف الحقلية في الأراضي المصرية بين 1.20 متر و 1.50 متر من سطح الأرض.'
+                    },
+                    {
+                        id: 'art-602',
+                        codeNum: 'مادة 6-2',
+                        type: 'rule',
+                        title: 'الميول الطولية وأقطار مواسير الصرف المغطى',
+                        content: 'تُستخدم مواسير بلاستيكية مثقبة ومموجة (Corrugated PVC/PE) مغلفة بمرشح صناعي (Synthetic Envelope) في التربة غير المتماسكة. لا يقل القطر الداخلي للمصرف الحقلي الفرعي عن 80 مم (أو 100 مم)، ولا يقل الميل الطولي عن 0.10% (10 سم لكل 100 متر) لضمان عدم ترسيب الطمي داخل المواسير.',
+                        formula: '',
+                        formulaLegend: '',
+                        tableData: '',
+                        notes: 'يجب أن يصب المجمع في المصرف المكشوف بارتفاع لا يقل عن 0.25 متر فوق أعلى منسوب مياه تصميمي في المصرف المكشوف.'
+                    }
+                ]
+            },
+            {
+                id: 'ch-7',
+                badge: 'الباب السابع',
+                title: 'التشغيل والصيانة والسلامة الهندسية',
+                description: 'إجراءات التشغيل الآمن للشبكات، برامج التطهير الدوري، مراقبة المنشآت، واشتراطات السلامة المهنية والبيئية.',
+                articles: [
+                    {
+                        id: 'art-701',
+                        codeNum: 'مادة 7-1',
+                        type: 'rule',
+                        title: 'برامج الصيانة الدورية والتطهير للترع والمصارف',
+                        content: 'تُجرى أعمال التطهير وإزالة الحشائش المائية المغمورة والطافية بانتظام وفق برنامج زمني سنوي قبل موسم أقصى الاحتياجات المائية (الصيف)، مع الحفاظ على القطاع التصميمي الأصلي وعدم تعميق القاع بشكل عشوائي لتجنب انهيار الميول الجانبية أو كشف أساسات المنشآت.',
+                        formula: '',
+                        formulaLegend: '',
+                        tableData: '',
+                        notes: 'تُمنع إزالة الحشائش باستخدام المبيدات الكيميائية في المجاري المائية حفاظاً على جودة المياه وصحة الإنسان.'
+                    },
+                    {
+                        id: 'art-702',
+                        codeNum: 'مادة 7-2',
+                        type: 'practice',
+                        title: 'إجراءات السلامة عند المناورات المائية والتشغيل الطارئ',
+                        content: 'يجب رفع أو خفض مناسيب المياه في الترع تدريجياً بمعدل لا يتجاوز 15 إلى 20 سم يومياً لتجنب حدوث انهيارات تراجعية (Drawdown Failure) في الجسور الترابية المشبعة بالمياه، مع التفتيش الدوري على بوابات القناطر وأجهزة الرفع والتشحيم.',
+                        formula: '',
+                        formulaLegend: '',
+                        tableData: '',
+                        notes: 'يلزم توفير لوحات إرشادية وموانع حماية حول مآخذ محطات الرفع والسحارات العميقة.'
+                    }
+                ]
+            }
+        ];
+
+        // 2. قائمة نصائح "معلومة اليوم من كود الري"
+        const DAILY_TIPS = [
+            { chapter: 'الباب الثاني', text: 'يجب ألا تقل السرعة التصميمية في الترع الترابية عن 0.30 م/ث لمنع ترسيب الطمي ونمو الحشائش، وألا تزيد عن 0.75 م/ث في التربة الطميية لمنع النحر.' },
+            { chapter: 'الباب الثالث', text: 'عند تفريغ الترع المبطنة للصيانة في مناطق المياه الجوفية المرتفعة، يجب أن يكون التفريغ تدريجياً لتفادي انهيار البلاطات بفعل ضغط الرفع الهيدروستاتيكي (Uplift).' },
+            { chapter: 'الباب الرابع', text: 'الحد الأدنى للقطر الداخلي للبرابخ الخرسانية أسفل الطرق الزراعية هو 0.80 متر، مع غطاء ترابي لا يقل عن 0.80 متر فوق الراسم العلوي.' },
+            { chapter: 'الباب الخامس', text: 'في شبكات الري الحديث، يجب ألا تتجاوز سرعة المياه في خطوط المواسير الرئيسية 1.50 م/ث للحد من مخاطر الطرق المائي (Water Hammer).' },
+            { chapter: 'الباب السادس', text: 'يجب أن يصب مصب المجمع المغطى في المصرف المكشوف بارتفاع لا يقل عن 25 سم فوق أقصى منسوب مياه تصميمي لضمان الصرف الحر.' },
+            { chapter: 'الباب السابع', text: 'معدل خفض منسوب المياه في الترع الترابية أثناء المناورات يجب ألا يتعدى 20 سم/يوم لتفادي انهيار الميول الجانبية المشبعة بالمياه.' }
+        ];
+
+        // 3. إدارة الحالة (State Management) والتخزين المحلي (LocalStorage)
+        const STORAGE_KEY = 'egyptian_irrigation_code_v1';
+        let codeData = [];
+        let activeChapterId = 'ch-1';
+        let currentFilter = 'all';
+        let searchQuery = '';
+        let currentTipIndex = 0;
+        let allCollapsed = false;
+
+        // تهيئة التطبيق عند التحميل
+        function initApp() {
+            loadDataFromStorage();
+            renderSidebar();
+            renderActiveChapter();
+            showTip(0);
+            bindEvents();
+        }
+
+        function loadDataFromStorage() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    codeData = JSON.parse(saved);
+                    if (!Array.isArray(codeData) || codeData.length === 0) {
+                        codeData = JSON.parse(JSON.stringify(DEFAULT_CODE_DATA));
+                    }
+                } catch (e) {
+                    codeData = JSON.parse(JSON.stringify(DEFAULT_CODE_DATA));
+                }
+            } else {
+                codeData = JSON.parse(JSON.stringify(DEFAULT_CODE_DATA));
+                saveDataToStorage();
+            }
+            if (!codeData.find(c => c.id === activeChapterId)) {
+                activeChapterId = codeData[0].id;
+            }
+        }
+
+        function saveDataToStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(codeData));
+        }
+
+        // 4. عرض القائمة الجانبية للأبواب
+        function renderSidebar() {
+            const listEl = document.getElementById('chaptersList');
+            listEl.innerHTML = '';
+
+            codeData.forEach(chapter => {
+                const li = document.createElement('li');
+                li.className = 'chapter-item';
+
+                const isActive = chapter.id === activeChapterId && !searchQuery;
+                li.innerHTML = `
+                    <button class="chapter-btn ${isActive ? 'active' : ''}" data-id="${chapter.id}">
+                        <span class="chapter-badge">${escapeHTML(chapter.badge)}</span>
+                        <span class="chapter-name">${escapeHTML(chapter.title)}</span>
+                        <span class="chapter-count" title="عدد البنود">${chapter.articles.length}</span>
+                    </button>
+                `;
+                listEl.appendChild(li);
+            });
+        }
+
+        // 5. عرض محتوى الباب النشط أو نتائج البحث الشامل
+        function renderActiveChapter() {
+            const gridEl = document.getElementById('articlesGrid');
+            const counterEl = document.getElementById('articlesCounter');
+            const badgeEl = document.getElementById('currentChapterBadge');
+            const titleEl = document.getElementById('currentChapterTitle');
+            const descEl = document.getElementById('currentChapterDesc');
+            const addArtBtn = document.getElementById('openAddArticleModalBtn');
+
+            let articlesToRender = [];
+
+            if (searchQuery.trim() !== '') {
+                // وضع البحث الشامل عبر جميع الأبواب
+                const q = searchQuery.trim().toLowerCase();
+                badgeEl.textContent = 'نتائج البحث الشامل';
+                titleEl.textContent = `البحث عن: "${searchQuery}"`;
+                descEl.textContent = 'يتم عرض جميع المواد والبنود المطابقة لكلمة البحث عبر كافة أبواب الكود.';
+                addArtBtn.style.display = 'none';
+
+                codeData.forEach(ch => {
+                    ch.articles.forEach(art => {
+                        const matchText = `${art.codeNum} ${art.title} ${art.content} ${art.formula || ''} ${art.notes || ''}`.toLowerCase();
+                        if (matchText.includes(q)) {
+                            articlesToRender.push({ ...art, chapterBadge: ch.badge, chapterId: ch.id });
+                        }
+                    });
+                });
+            } else {
+                // وضع عرض الباب المحدد
+                const chapter = codeData.find(c => c.id === activeChapterId) || codeData[0];
+                badgeEl.textContent = chapter.badge;
+                titleEl.textContent = chapter.title;
+                descEl.textContent = chapter.description;
+                addArtBtn.style.display = 'inline-flex';
+
+                articlesToRender = chapter.articles.map(art => ({ ...art, chapterId: chapter.id }));
+            }
+
+            // تطبيق تصفية النوع (قاعدة / معادلة / جدول / تطبيق)
+            if (currentFilter !== 'all') {
+                articlesToRender = articlesToRender.filter(art => art.type === currentFilter);
+            }
+
+            counterEl.textContent = `عدد البنود المعروضة: ${articlesToRender.length}`;
+            gridEl.innerHTML = '';
+
+            if (articlesToRender.length === 0) {
+                gridEl.innerHTML = `
+                    <div class="empty-state">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📭</div>
+                        <h3>لا توجد بنود مطابقة للعرض حالياً</h3>
+                        <p style="margin-top: 0.4rem;">يمكنك تغيير خيار التصفية أو إضافة بند جديد إلى هذا الباب باستخدام زر "إضافة بند / مادة".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            articlesToRender.forEach(art => {
+                const card = createArticleCardElement(art);
+                gridEl.appendChild(card);
+            });
+        }
+
+        // إنشاء عنصر بطاقة المادة الهندسية
+        function createArticleCardElement(art) {
+            const card = document.createElement('article');
+            card.className = `code-card ${allCollapsed ? 'collapsed' : ''}`;
+            card.dataset.id = art.id;
+
+            const typeMap = {
+                rule: { label: 'قاعدة واشتراط', className: 'type-rule' },
+                equation: { label: 'معادلة تصميمية', className: 'type-equation' },
+                table: { label: 'جدول قيم', className: 'type-table' },
+                practice: { label: 'تطبيق عملي', className: 'type-practice' }
+            };
+            const typeInfo = typeMap[art.type] || typeMap.rule;
+
+            // بناء HTML المعادلة إن وجدت
+            let formulaHTML = '';
+            if (art.formula && art.formula.trim() !== '') {
+                formulaHTML = `
+                    <div class="formula-box">${escapeHTML(art.formula)}</div>
+                    ${art.formulaLegend ? `<div class="formula-legend"><strong>دلالة الرموز:</strong> ${escapeHTML(art.formulaLegend)}</div>` : ''}
+                `;
+            }
+
+            // بناء HTML الجدول إن وجد
+            let tableHTML = '';
+            if (art.tableData && art.tableData.trim() !== '') {
+                tableHTML = buildTableFromText(art.tableData);
+            }
+
+            // بناء HTML الملاحظة إن وجدت
+            let notesHTML = '';
+            if (art.notes && art.notes.trim() !== '') {
+                notesHTML = `<div class="notes-box"><strong>📌 تنبيه هندسي:</strong> ${escapeHTML(art.notes)}</div>`;
+            }
+
+            const chapterTagInSearch = art.chapterBadge ? `<span style="font-size:0.75rem; background:#f1f5f9; padding:2px 8px; border-radius:6px; color:#475569;">${escapeHTML(art.chapterBadge)}</span>` : '';
+
+            card.innerHTML = `
+                <div class="card-header" onclick="toggleCardCollapse(this)">
+                    <div class="card-title-group">
+                        <span class="article-code-num">${escapeHTML(art.codeNum)}</span>
+                        <span class="article-type-badge ${typeInfo.className}">${typeInfo.label}</span>
+                        ${chapterTagInSearch}
+                        <h3 class="card-title-text">${escapeHTML(art.title)}</h3>
+                    </div>
+                    <div class="card-controls" onclick="event.stopPropagation()">
+                        <button class="icon-btn" title="تعديل البند" onclick="openEditArticleModal('${art.chapterId}', '${art.id}')">✏️</button>
+                        <button class="icon-btn delete" title="حذف البند" onclick="deleteArticle('${art.chapterId}', '${art.id}')">🗑️</button>
+                        <button class="icon-btn" title="طي / توسيع" onclick="toggleCardCollapse(this.closest('.card-header'))">
+                            <span class="chevron-icon">▼</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p style="white-space: pre-line;">${escapeHTML(art.content)}</p>
+                    ${formulaHTML}
+                    ${tableHTML}
+                    ${notesHTML}
+                </div>
+            `;
+
+            return card;
+        }
+
+        // تحويل النص المفصول بـ | إلى جدول HTML منسق
+        function buildTableFromText(rawText) {
+            const rows = rawText.trim().split('\n').filter(r => r.trim() !== '');
+            if (rows.length === 0) return '';
+
+            let html = '<div class="table-responsive"><table class="eng-table">';
+            rows.forEach((row, index) => {
+                const cells = row.split('|').map(c => c.trim());
+                if (index === 0) {
+                    html += '<thead><tr>' + cells.map(c => `<th>${escapeHTML(c)}</th>`).join('') + '</tr></thead><tbody>';
+                } else {
+                    html += '<tr>' + cells.map(c => `<td>${escapeHTML(c)}</td>`).join('') + '</tr>';
+                }
+            });
+            html += '</tbody></table></div>';
+            return html;
+        }
+
+        // 6. وظائف التفاعل (طي/توسيع، معلومة اليوم، الإضافة والتعديل)
+        window.toggleCardCollapse = function(headerEl) {
+            const card = headerEl.closest('.code-card');
+            card.classList.toggle('collapsed');
+        };
+
+        function showTip(index) {
+            currentTipIndex = index % DAILY_TIPS.length;
+            const tip = DAILY_TIPS[currentTipIndex];
+            document.getElementById('tipChapterTag').textContent = tip.chapter;
+            document.getElementById('dailyTipText').textContent = tip.text;
+        }
+
+        // فتح نافذة إضافة بند جديد
+        function openAddArticleModal() {
+            document.getElementById('articleModalTitle').textContent = 'إضافة بند / مادة جديدة إلى الباب';
+            document.getElementById('articleForm').reset();
+            document.getElementById('editArticleId').value = '';
+            document.getElementById('articleModal').classList.add('open');
+        }
+
+        // فتح نافذة تعديل بند موجود
+        window.openEditArticleModal = function(chapterId, articleId) {
+            const chapter = codeData.find(c => c.id === chapterId);
+            if (!chapter) return;
+            const article = chapter.articles.find(a => a.id === articleId);
+            if (!article) return;
+
+            activeChapterId = chapterId;
+            document.getElementById('articleModalTitle').textContent = `تعديل (${article.codeNum})`;
+            document.getElementById('editArticleId').value = article.id;
+            document.getElementById('articleCodeNum').value = article.codeNum;
+            document.getElementById('articleType').value = article.type;
+            document.getElementById('articleTitle').value = article.title;
+            document.getElementById('articleContent').value = article.content;
+            document.getElementById('articleFormula').value = article.formula || '';
+            document.getElementById('articleFormulaLegend').value = article.formulaLegend || '';
+            document.getElementById('articleTableData').value = article.tableData || '';
+            document.getElementById('articleNotes').value = article.notes || '';
+
+            document.getElementById('articleModal').classList.add('open');
+        };
+
+        // حذف بند
+        window.deleteArticle = function(chapterId, articleId) {
+            const chapter = codeData.find(c => c.id === chapterId);
+            if (!chapter) return;
+
+            chapter.articles = chapter.articles.filter(a => a.id !== articleId);
+            saveDataToStorage();
+            renderSidebar();
+            renderActiveChapter();
+            showToast('تم حذف البند بنجاح من الباب.');
+        };
+
+        // حفظ البند (إضافة أو تعديل)
+        function handleArticleFormSubmit(e) {
+            e.preventDefault();
+            const chapter = codeData.find(c => c.id === activeChapterId);
+            if (!chapter) return;
+
+            const editId = document.getElementById('editArticleId').value;
+            const articleObj = {
+                id: editId || 'art-' + Date.now(),
+                codeNum: document.getElementById('articleCodeNum').value.trim(),
+                type: document.getElementById('articleType').value,
+                title: document.getElementById('articleTitle').value.trim(),
+                content: document.getElementById('articleContent').value.trim(),
+                formula: document.getElementById('articleFormula').value.trim(),
+                formulaLegend: document.getElementById('articleFormulaLegend').value.trim(),
+                tableData: document.getElementById('articleTableData').value.trim(),
+                notes: document.getElementById('articleNotes').value.trim()
+            };
+
+            if (editId) {
+                const idx = chapter.articles.findIndex(a => a.id === editId);
+                if (idx !== -1) chapter.articles[idx] = articleObj;
+                showToast('تم تحديث بيانات المادة بنجاح.');
+            } else {
+                chapter.articles.push(articleObj);
+                showToast('تمت إضافة البند الجديد إلى الكود وحفظه محلياً.');
+            }
+
+            saveDataToStorage();
+            renderSidebar();
+            renderActiveChapter();
+            document.getElementById('articleModal').classList.remove('open');
+        }
+
+        // إضافة باب جديد
+        function handleChapterFormSubmit(e) {
+            e.preventDefault();
+            const newCh = {
+                id: 'ch-' + Date.now(),
+                badge: document.getElementById('newChapterBadge').value.trim(),
+                title: document.getElementById('newChapterTitle').value.trim(),
+                description: document.getElementById('newChapterDesc').value.trim(),
+                articles: []
+            };
+
+            codeData.push(newCh);
+            activeChapterId = newCh.id;
+            searchQuery = '';
+            document.getElementById('globalSearchInput').value = '';
+
+            saveDataToStorage();
+            renderSidebar();
+            renderActiveChapter();
+            document.getElementById('chapterModal').classList.remove('open');
+            document.getElementById('chapterForm').reset();
+            showToast(`تم إنشاء "${newCh.badge}" بنجاح.`);
+        }
+
+        // 7. ربط الأحداث (Event Listeners)
+        function bindEvents() {
+            // اختيار باب من القائمة الجانبية
+            document.getElementById('chaptersList').addEventListener('click', (e) => {
+                const btn = e.target.closest('.chapter-btn');
+                if (!btn) return;
+                activeChapterId = btn.dataset.id;
+                searchQuery = '';
+                document.getElementById('globalSearchInput').value = '';
+                renderSidebar();
+                renderActiveChapter();
+                // إغلاق القائمة في الموبايل
+                document.getElementById('sidebar').classList.remove('open');
+            });
+
+            // البحث الفوري
+            document.getElementById('globalSearchInput').addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderSidebar();
+                renderActiveChapter();
+            });
+
+            // تصفية نوع المحتوى
+            document.getElementById('filterPills').addEventListener('click', (e) => {
+                const pill = e.target.closest('.pill-btn');
+                if (!pill) return;
+                document.querySelectorAll('.pill-btn').forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                currentFilter = pill.dataset.filter;
+                renderActiveChapter();
+            });
+
+            // تبديل معلومة اليوم
+            document.getElementById('nextTipBtn').addEventListener('click', () => {
+                showTip(currentTipIndex + 1);
+            });
+
+            // طي / توسيع كل البطاقات
+            document.getElementById('toggleAllCardsBtn').addEventListener('click', () => {
+                allCollapsed = !allCollapsed;
+                document.querySelectorAll('.code-card').forEach(card => {
+                    if (allCollapsed) card.classList.add('collapsed');
+                    else card.classList.remove('collapsed');
+                });
+            });
+
+            // فتح وإغلاق نافذة البند
+            document.getElementById('openAddArticleModalBtn').addEventListener('click', openAddArticleModal);
+            document.getElementById('closeArticleModalBtn').addEventListener('click', () => document.getElementById('articleModal').classList.remove('open'));
+            document.getElementById('cancelArticleModalBtn').addEventListener('click', () => document.getElementById('articleModal').classList.remove('open'));
+            document.getElementById('articleForm').addEventListener('submit', handleArticleFormSubmit);
+
+            // فتح وإغلاق نافذة الباب الجديد
+            document.getElementById('openAddChapterModalBtn').addEventListener('click', () => document.getElementById('chapterModal').classList.add('open'));
+            document.getElementById('closeChapterModalBtn').addEventListener('click', () => document.getElementById('chapterModal').classList.remove('open'));
+            document.getElementById('cancelChapterModalBtn').addEventListener('click', () => document.getElementById('chapterModal').classList.remove('open'));
+            document.getElementById('chapterForm').addEventListener('submit', handleChapterFormSubmit);
+
+            // قائمة الموبايل
+            document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+                document.getElementById('sidebar').classList.toggle('open');
+            });
+
+            // تصدير نسخة احتياطية JSON
+            document.getElementById('exportBackupBtn').addEventListener('click', () => {
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(codeData, null, 2));
+                const downloadAnchor = document.createElement('a');
+                downloadAnchor.setAttribute("href", dataStr);
+                downloadAnchor.setAttribute("download", "egyptian_irrigation_code_backup.json");
+                document.body.appendChild(downloadAnchor);
+                downloadAnchor.click();
+                downloadAnchor.remove();
+                showToast('تم تحميل النسخة الاحتياطية للكود بنجاح.');
+            });
+
+            // استعادة البيانات الافتراضية
+            document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+                localStorage.removeItem(STORAGE_KEY);
+                loadDataFromStorage();
+                renderSidebar();
+                renderActiveChapter();
+                showToast('تمت استعادة محتوى الكود المصري الافتراضي بنجاح.');
+            });
+        }
+
+        // دالة مساعدة لتأمين النصوص ومنع حقن الأكواد
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // إظهار إشعار أنيق للمستخدم
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // تشغيل التطبيق عند اكتمال تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
